@@ -1,0 +1,5 @@
+{
+  "sulat": { "name": "Sulat", "kind": "doc", "appId": "ph.opisina.sulat", "color": "#1F5FD0", "types": ["application/vnd.openxmlformats-officedocument.wordprocessingml.document"] },
+  "kwenta": { "name": "Kwenta", "kind": "sheet", "appId": "ph.opisina.kwenta", "color": "#188048", "types": ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "text/csv"] },
+  "palabas": { "name": "Palabas", "kind": "deck", "appId": "ph.opisina.palabas", "color": "#C2471B", "types": ["application/vnd.openxmlformats-officedocument.presentationml.presentation"], "mic": true }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "opisina-suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sulat, Kwenta and Palabas - documents, spreadsheets and presentations for Android tablets",
+  "scripts": {
+    "build": "node build.js",
+    "android": "node android.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/filesystem": "^7.1.9",
+    "@capacitor/share": "^7.0.4",
+    "@capacitor/status-bar": "^7.0.6",
+    "@fontsource/stix-two-math": "^6.0.0",
+    "@formulajs/formulajs": "^4.6.1",
+    "esbuild": "^0.28.2",
+    "exceljs": "^4.4.0",
+    "jszip": "^3.10.2",
+    "lucide": "^1.96.0",
+    "pdf-lib": "^1.17.1",
+    "pptxgenjs": "^4.0.1",
+    "ssf": "^0.11.2",
+    "temml": "^0.14.1"
+  }
+}
