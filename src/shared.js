@@ -1,11 +1,21 @@
 // Small things that all three apps use.
-import { el, icon } from './ui.js';
-const SER = /times|georgia|garamond|cambria|serif|roman|book|palatino|minion|stix/i, MONO = /courier|consol|mono/i;
+import { el, icon, pop } from './ui.js';
+import { groups } from './fonts.js';
+const SER = /times|georgia|garamond|cambria|serif|roman|book a|bookman|baskerville|palatino|minion|stix|rockwell|playfair|merriweather|cinzel|old english/i, MONO = /courier|consol|mono/i;
 export const fam = f => `'${f.replace(/['"]/g, '')}', ${MONO.test(f) ? 'monospace' : SER.test(f) && !/sans/i.test(f) ? 'serif' : 'sans-serif'}`;
-export const FONTS = ['Arial', 'Calibri', 'Cambria', 'Courier New', 'Georgia', 'Tahoma', 'Times New Roman', 'Verdana'];
+export const FONTS = groups().flatMap(g => g[1]);
+// The font list, each name shown in its own letters
+export function fontMenu(a, cur, fn, used = []) {
+  let c; const list = el('div.fml'), q = el('input.field', { type: 'search', placeholder: 'Search fonts', 'aria-label': 'Search fonts', oninput: () => fill() }), item = f => el('button.mi' + (f === cur ? '.on' : ''), { type: 'button', style: `font-family:${fam(f)};font-size:17px`, onclick: () => { c(); fn(f); } }, el('span', {}, f), f === cur && icon('check', 18));
+  const fill = () => { const t = q.value.trim().toLowerCase(), G = [['In this file', [...new Set(used)].filter(Boolean)], ...groups()]; list.replaceChildren(...G.flatMap(([h, l]) => { const m = l.filter(f => f.toLowerCase().includes(t)); return m.length ? [el('h4', {}, h), ...m.map(item)] : []; })); if (!list.children.length) list.append(el('p.hint', {}, 'No font with that name')); }; fill(); c = pop(a, el('div.fmenu', {}, q, list)); const on = list.querySelector('.on'); if (on) on.scrollIntoView({ block: 'center' });
+}
 export const CHC = ['#2f6fde', '#e07a1f', '#2e9a5b', '#c2374a', '#7b52c7', '#0f97a8', '#c79a00', '#6b7684'];
 export const COLS = ['#000000', '#5f6773', '#c42b1c', '#d9730d', '#b58900', '#1a7f45', '#1f5fd0', '#7a3fc4', '#ffffff', '#e3e6ea', '#fbd9d5', '#fde6cc', '#fff3c4', '#d5f0de', '#d9e7ff', '#e9ddfa'];
-export const swatch = (cols, fn, cur) => el('div.grid', {}, cols.map(c => el('button.sw' + (c === cur ? '.on' : ''), { type: 'button', style: '--c:' + c, 'aria-label': 'Colour ' + c, onclick: () => fn(c) })));
+const mixc = (c, k) => '#' + c.slice(1).match(/../g).map(q => { const v = parseInt(q, 16); return Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)).toString(16).padStart(2, '0'); }).join('');
+const BASEC = ['#ffffff', '#000000', '#e7e6e6', '#44546a', '#4472c4', '#ed7d31', '#a5a5a5', '#ffc000', '#5b9bd5', '#70ad47'], TINT = { '#ffffff': [-.05, -.15, -.25, -.35, -.5], '#000000': [.5, .35, .25, .15, .05] };
+export const GRID = [...BASEC, ...[0, 1, 2, 3, 4].flatMap(i => BASEC.map(c => mixc(c, (TINT[c] || [.8, .6, .4, -.25, -.5])[i])))], STD = ['#c00000', '#ff0000', '#ffc000', '#ffff00', '#92d050', '#00b050', '#00b0f0', '#0070c0', '#002060', '#7030a0'];
+const sws = (cols, fn, cur) => cols.map(c => el('button.sw' + (c === cur ? '.on' : ''), { type: 'button', style: '--c:' + c, 'aria-label': 'Colour ' + c, onclick: () => fn(c) }));
+export const swatch = (cols, fn, cur) => el('div.pal', {}, el('div.grid10', {}, sws(GRID, fn, cur)), el('small', {}, 'Standard colours'), el('div.grid10', {}, sws(STD, fn, cur)), el('label.tb.morec', {}, 'More colours…', el('input', { type: 'color', value: /^#[\da-f]{6}$/i.test(cur || '') ? cur : '#1f5fd0', onchange: e => fn(e.target.value) })));
 export const SYMBOLS = 'αβγδεζηθικλμνξπρστυφχψωΓΔΘΛΞΠΣΦΨΩ°±×÷·√∛∞≈≠≤≥≡∝∂∇∫∑∏∈∉⊂∪∩∴→←↑↓↔⇒⇔½¼¾⅓⅔²³⁴⁰¹₀₁₂₃₄ₙ′″‰µΩ₱€£¥©®™•–—…✓✗★☐☑';
 export const symbols = (a, pop, fn) => { let c; c = pop(a, el('div.syms', {}, [...SYMBOLS].map(s => el('button', { type: 'button', onclick: () => { c(); fn(s); } }, s)))); };
 

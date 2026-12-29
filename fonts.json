@@ -1,0 +1,9 @@
+{
+ "office": {
+  "Calibri": ["carlito", 1], "Calibri Light": ["carlito"], "Cambria": ["caladea", 1], "Arial": ["arimo", 1], "Times New Roman": ["tinos", 1], "Courier New": ["cousine", 1],
+  "Aptos": ["source-sans-3"], "Arial Narrow": ["archivo-narrow"], "Baskerville Old Face": ["libre-baskerville"], "Book Antiqua": ["crimson-pro"], "Bookman Old Style": ["libre-baskerville"], "Brush Script MT": ["dancing-script"], "Century Gothic": ["questrial"], "Comic Sans MS": ["comic-neue"], "Consolas": ["inconsolata"], "Franklin Gothic Book": ["libre-franklin"], "Garamond": ["eb-garamond"], "Georgia": ["gelasio"], "Helvetica": ["arimo"], "Impact": ["anton"], "Old English Text MT": ["unifrakturmaguntia"], "Palatino Linotype": ["crimson-pro"], "Rockwell": ["arvo"], "Segoe UI": ["open-sans"], "Tahoma": ["noto-sans"], "Trebuchet MS": ["rubik"], "Verdana": ["noto-sans"]
+ },
+ "more": {
+  "Anton": ["anton"], "Bebas Neue": ["bebas-neue"], "Caveat": ["caveat"], "Cinzel": ["cinzel"], "Dancing Script": ["dancing-script"], "Great Vibes": ["great-vibes"], "Lato": ["lato"], "Lobster": ["lobster"], "Merriweather": ["merriweather"], "Montserrat": ["montserrat"], "Nunito": ["nunito"], "Open Sans": ["open-sans"], "Oswald": ["oswald"], "Pacifico": ["pacifico"], "Permanent Marker": ["permanent-marker"], "Playfair Display": ["playfair-display"], "Poppins": ["poppins"], "Quicksand": ["quicksand"], "Raleway": ["raleway"], "Roboto": ["roboto"], "Special Elite": ["special-elite"]
+ }
+}

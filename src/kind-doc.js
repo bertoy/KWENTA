@@ -15,3 +15,5 @@ export const write = (d, E, name, src) => writeDocx(d, src);
 export const fromNotes = n => `In this document, ${n.join(' and ')}. They are written back when you export to Word.`;
 export const extra = () => [];
 export const looks = null;
+// Files opened with the first version did not show their headers; read them from the kept original
+export const upgrade = async (d, src) => { const m = d.meta || {}; if (!m.hasHF || m.hp) return; const b = await src(); if (!b) return; try { const r = (await readDocx(b)).meta; Object.assign(m, { hf: r.hf, hp: r.hp, first: r.first, odd: r.odd, hd: r.hd, fd: r.fd, imp: true }); delete m.header; delete m.numbers; } catch (_) {} };

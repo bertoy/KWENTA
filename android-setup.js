@@ -18,11 +18,14 @@ edit(A + 'src/main/AndroidManifest.xml', [
                 <data android:scheme="file" />
 ${app.types.map(t => `                <data android:mimeType="${t}" />
 `).join('')}            </intent-filter>`],
-  ['</manifest>', perm('READ_EXTERNAL_STORAGE', ' android:maxSdkVersion="29"') + perm('WRITE_EXTERNAL_STORAGE', ' android:maxSdkVersion="29"') + (app.mic ? perm('RECORD_AUDIO') + perm('MODIFY_AUDIO_SETTINGS') + '    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n' : '') + '</manifest>'],
+  ['</manifest>', perm('READ_EXTERNAL_STORAGE', ' android:maxSdkVersion="29"') + perm('WRITE_EXTERNAL_STORAGE', ' android:maxSdkVersion="29"') + perm('ACCESS_WIFI_STATE') + perm('CHANGE_WIFI_MULTICAST_STATE') + (app.mic ? perm('RECORD_AUDIO') + perm('MODIFY_AUDIO_SETTINGS') + '    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n' : '') + '</manifest>'],
 ]);
-const n = parseInt(process.env.GITHUB_RUN_NUMBER || '1', 10);
+// Printing code
+const J = A + 'src/main/java/' + app.appId.replace(/\./g, '/') + '/'; for (const f of fs.readdirSync('android-src')) fs.writeFileSync(J + f, fs.readFileSync('android-src/' + f, 'utf8').replace('package PKG;', `package ${app.appId};`));
+fs.writeFileSync(J + 'MainActivity.java', `package ${app.appId};\n\nimport android.os.Bundle;\nimport com.getcapacitor.BridgeActivity;\n\npublic class MainActivity extends BridgeActivity {\n    @Override\n    public void onCreate(Bundle state) {\n        registerPlugin(PrinterPlugin.class);\n        super.onCreate(state);\n    }\n}\n`);
+const V = require('./package.json').version, run = parseInt(process.env.GITHUB_RUN_NUMBER || '1', 10), n = 1000 * parseInt(V, 10) + run;
 edit(A + 'build.gradle', [
-  ['versionCode 1', 'versionCode ' + n], ['versionName "1.0"', `versionName "1.0.${n}"`],
+  ['versionCode 1', 'versionCode ' + n], ['versionName "1.0"', `versionName "${V}.${run}"`],
   ['    buildTypes {\n        release {', `    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n    signingConfigs {\n        opisina {\n            storeFile file('../../signing/opisina.jks')\n            storePassword 'opisinaapp'\n            keyAlias 'opisina'\n            keyPassword 'opisinaapp'\n        }\n    }\n    buildTypes {\n        release {\n            signingConfig signingConfigs.opisina`],
 ]);
-console.log(app.name + ' Android project ready, version 1.0.' + n);
+console.log(app.name + ' Android project ready, version ' + V + '.' + run);

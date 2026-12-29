@@ -14,3 +14,4 @@ export const write = (d, E) => writeXlsx(d, (S, c) => E.chartFor(S, c));
 export const fromNotes = n => `This file has ${n.join(', ')} that Kwenta cannot keep. Your original file is unchanged. If you need those parts, keep the original and export from here under another name.`;
 export const extra = (E, go) => [['text', 'This sheet as CSV', 'csv', async () => new Blob([E.csv()], { type: 'text/csv' })]];
 export const looks = null;
+export const upgrade = null;

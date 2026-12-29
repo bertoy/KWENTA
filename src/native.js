@@ -18,6 +18,7 @@ async function write(blob, path, directory) {
   }
   return uri;
 }
+export const cacheFile = (blob, name) => write(blob, name, Directory.Cache);
 export async function deliver(blob, name) {
   name = name.replace(/[\\/:*?"<>|\n]+/g, ' ').trim() || 'file';
   if (!isNative) {

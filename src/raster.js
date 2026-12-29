@@ -1,8 +1,9 @@
 // Turns page content into sharp pictures and PDF pages.
 import { PDFDocument } from 'pdf-lib';
+import { fontCss } from './fonts.js';
 export async function toCanvas(node, w, h, scale, css = '', clear) {
   const box = document.createElement('div'); box.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml'); box.style.cssText = `position:relative;width:${w}px;height:${h}px;overflow:hidden;${clear ? '' : 'background:#fff'}`;
-  const st = document.createElement('style'); st.textContent = css; box.append(st, node);
+  const st = document.createElement('style'); box.append(node); st.textContent = css + fontCss(box.innerHTML); box.prepend(st);
   const x = new XMLSerializer().serializeToString(box).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(w * scale)}" height="${Math.round(h * scale)}" viewBox="0 0 ${w} ${h}"><foreignObject width="${w}" height="${h}">${x}</foreignObject></svg>`;
   const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await im.decode();
